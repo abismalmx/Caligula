@@ -1,4 +1,4 @@
-import { App, Component, Notice, PluginSettingTab, Setting } from 'obsidian';
+import { App, Component, Notice, PluginSettingTab, Setting, requireApiVersion } from 'obsidian';
 import type { SettingDefinitionItem } from 'obsidian';
 import type CaligulaPlugin from './main.ts';
 import {
@@ -23,6 +23,16 @@ export class CaligulaSettingTab extends PluginSettingTab {
   constructor(app: App, plugin: CaligulaPlugin) {
     super(app, plugin);
     this.plugin = plugin;
+  }
+
+  // `update()` belongs to the declarative settings API (Obsidian 1.13+).
+  // On older releases, fall back to the imperative `display()` path.
+  private refreshSettingsTab(): void {
+    if (requireApiVersion('1.13.0')) {
+      this.update();
+    } else {
+      this.display();
+    }
   }
 
   // Obsidian 1.13+ renders and indexes these definitions; display() remains
@@ -129,7 +139,7 @@ export class CaligulaSettingTab extends PluginSettingTab {
             settings.customAccentColor = '';
             await this.plugin.saveSettings();
             new Notice(t(settings, 'restored'));
-            this.update();
+            this.refreshSettingsTab();
           }));
       }),
       makeSettingDefinition(t(settings, 'language'), t(settings, 'languageDesc'), (row) => {
@@ -142,7 +152,7 @@ export class CaligulaSettingTab extends PluginSettingTab {
             if (!isValidUiLanguage(value)) return;
             settings.language = value;
             await this.plugin.saveSettings();
-            this.update();
+            this.refreshSettingsTab();
           }));
       }),
       {
