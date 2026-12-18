@@ -22,7 +22,7 @@ Think of a quote block as a small, reusable layout recipe embedded in a note. Ca
 
 ## 3. Before you start
 
-- Install Obsidian 1.8.0 or newer.
+- Install Obsidian 1.8.7 or newer.
 - Keep the quote in a Markdown note in your vault.
 - For source installation, have Node.js and npm available.
 

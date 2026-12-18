@@ -1,6 +1,6 @@
 {
   "name": "caligula",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Plugin de Obsidian para crear tarjetas de citas personalizables.",
   "main": "main.js",
   "scripts": {

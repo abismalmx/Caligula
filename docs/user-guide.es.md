@@ -22,7 +22,7 @@ Piensa en un bloque de cita como una pequeña receta de diseño dentro de una no
 
 ## 3. Antes de empezar
 
-- Instala Obsidian 1.8.0 o posterior.
+- Instala Obsidian 1.8.7 o posterior.
 - Guarda la cita en una nota Markdown de tu bóveda.
 - Para compilar desde el código fuente, necesitas Node.js y npm.
 

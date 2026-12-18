@@ -72,7 +72,7 @@ El plugin guarda sus ajustes mediante la API de datos de plugins de Obsidian y r
 
 | Destino | Requisito |
 | --- | --- |
-| Obsidian | 1.8.0 o posterior (`manifest.json`) |
+| Obsidian | 1.8.7 o posterior (`manifest.json`) |
 | Escritorio o móvil | `isDesktopOnly` es falso; el manifiesto no restringe ambas plataformas, pero aquí no se verifica específicamente el comportamiento móvil. |
 | Compilar desde el código fuente | Node.js con npm; TypeScript y esbuild son dependencias de desarrollo del paquete. |
 
@@ -113,7 +113,7 @@ El bundle de producción deja fuera Obsidian y los módulos del editor que Obsid
 
 ## Estado y límites conocidos
 
-La versión `1.0.2` está declarada en `manifest.json` y `package.json`. Hay pruebas del parser y scripts de compilación. El plugin no tiene pruebas automatizadas de interfaz ni de integración móvil. Los presets provienen de una lista fija; las claves de metadatos son `author`, `source`, `preset` y `emphasis`. La descripción del manifiesto es estática y no cambia de idioma con Obsidian; la interfaz del plugin sí admite modo automático, inglés y español.
+La versión `1.0.3` está declarada en `manifest.json` y `package.json`. Hay pruebas del parser y scripts de compilación. El plugin no tiene pruebas automatizadas de interfaz ni de integración móvil. Los presets provienen de una lista fija; las claves de metadatos son `author`, `source`, `preset` y `emphasis`. La descripción del manifiesto es estática y no cambia de idioma con Obsidian; la interfaz del plugin sí admite modo automático, inglés y español.
 
 ## Documentación
 

@@ -72,7 +72,7 @@ The plugin stores settings through Obsidian's plugin data API and renders note c
 
 | Target | Requirement |
 | --- | --- |
-| Obsidian | 1.8.0 or newer (`manifest.json`) |
+| Obsidian | 1.8.7 or newer (`manifest.json`) |
 | Desktop or mobile | `isDesktopOnly` is false; both are intended by the manifest, but mobile-specific behavior has not been separately documented or verified here. |
 | Build from source | Node.js with npm; TypeScript and esbuild are package development dependencies. |
 
@@ -113,7 +113,7 @@ The production bundle externalizes Obsidian and editor modules that Obsidian pro
 
 ## Status and known limits
 
-Version `1.0.2` is specified by `manifest.json` and `package.json`. Parser tests and build scripts are present. The plugin has no automated UI or mobile integration tests. Presets are selected from a fixed list; block metadata keys are `author`, `source`, `preset`, and `emphasis`. The manifest description is static and cannot switch language with Obsidian; the plugin interface itself supports automatic, English, and Spanish.
+Version `1.0.3` is specified by `manifest.json` and `package.json`. Parser tests and build scripts are present. The plugin has no automated UI or mobile integration tests. Presets are selected from a fixed list; block metadata keys are `author`, `source`, `preset`, and `emphasis`. The manifest description is static and cannot switch language with Obsidian; the plugin interface itself supports automatic, English, and Spanish.
 
 ## Documentation
 

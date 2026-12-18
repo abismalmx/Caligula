@@ -440,6 +440,13 @@
   margin: 0;
 }
 
+.caligula-settings-declarative-logo {
+  float: right;
+  width: 4rem;
+  height: 4rem;
+  object-fit: contain;
+}
+
 .caligula-settings-hero-desc {
   margin: 0 0 1rem;
   font-size: var(--font-ui-medium);

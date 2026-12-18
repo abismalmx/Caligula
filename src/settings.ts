@@ -1,4 +1,5 @@
 import { App, Component, Notice, PluginSettingTab, Setting } from 'obsidian';
+import type { SettingDefinitionItem } from 'obsidian';
 import type CaligulaPlugin from './main.ts';
 import {
   QUOTE_FONT_STYLES,
@@ -24,6 +25,145 @@ export class CaligulaSettingTab extends PluginSettingTab {
     this.plugin = plugin;
   }
 
+  // Obsidian 1.13+ renders and indexes these definitions; display() remains
+  // as the compatibility path for Obsidian 1.8.7 through 1.12.
+  getSettingDefinitions(): SettingDefinitionItem[] {
+    const settings = this.plugin.settings;
+    const makeSettingDefinition = (
+      name: string,
+      desc: string,
+      build: (setting: Setting) => void,
+    ) => ({
+      name,
+      desc,
+      render: (setting: Setting) => build(setting.setName(name).setDesc(desc)),
+    });
+
+    return [
+      {
+        name: t(settings, 'settingsTitle'),
+        searchable: false,
+        render: (setting) => {
+          setting.setName(t(settings, 'settingsTitle')).setHeading();
+          setting.settingEl.addClass('caligula-settings-hero-title-setting');
+          setting.nameEl.addClass('caligula-settings-hero-title');
+          setting.infoEl.createEl('img', {
+            attr: { src: logoUrl, alt: 'Caligula logo' },
+            cls: 'caligula-settings-declarative-logo',
+          });
+          setting.infoEl.createEl('p', {
+            text: t(settings, 'hero'),
+            cls: 'caligula-settings-hero-desc',
+          });
+          setting.infoEl.createSpan({
+            text: t(settings, 'creator'),
+            cls: 'caligula-settings-hero-badge',
+          });
+        },
+      },
+      makeSettingDefinition(t(settings, 'defaultPreset'), t(settings, 'presetDesc'), (row) => {
+        row.addDropdown((dropdown) => {
+          for (const preset of QUOTE_PRESETS) {
+            dropdown.addOption(preset, presetLabel(settings, QUOTE_PRESETS.indexOf(preset)));
+          }
+          dropdown.setValue(settings.defaultPreset).onChange(async (value) => {
+            if (!isValidQuotePreset(value)) return;
+            settings.defaultPreset = value;
+            await this.plugin.saveSettings();
+            await this.renderPreview();
+          });
+        });
+      }),
+      makeSettingDefinition(t(settings, 'typography'), t(settings, 'typographyDesc'), (row) => {
+        row.addDropdown((dropdown) => {
+          for (const style of QUOTE_FONT_STYLES) {
+            dropdown.addOption(style, fontLabel(settings, QUOTE_FONT_STYLES.indexOf(style)));
+          }
+          dropdown.setValue(settings.fontStyle).onChange(async (value) => {
+            if (!isValidQuoteFontStyle(value)) return;
+            settings.fontStyle = value;
+            await this.plugin.saveSettings();
+            await this.renderPreview();
+          });
+        });
+      }),
+      makeSettingDefinition(t(settings, 'defaultFormat'), t(settings, 'formatDesc'), (row) => {
+        row.addDropdown((dropdown) => {
+          for (const emphasis of QUOTE_TEXT_EMPHASIS) {
+            dropdown.addOption(emphasis, emphasisLabel(settings, QUOTE_TEXT_EMPHASIS.indexOf(emphasis)));
+          }
+          dropdown.setValue(settings.textEmphasis).onChange(async (value) => {
+            if (!isValidQuoteTextEmphasis(value)) return;
+            settings.textEmphasis = value;
+            await this.plugin.saveSettings();
+            await this.renderPreview();
+          });
+        });
+      }),
+      makeSettingDefinition(t(settings, 'quoteMarks'), t(settings, 'quoteMarksDesc'), (row) => {
+        row.addToggle((toggle) => toggle.setValue(settings.showQuoteMarks).onChange(async (value) => {
+          settings.showQuoteMarks = value;
+          await this.plugin.saveSettings();
+          await this.renderPreview();
+        }));
+      }),
+      makeSettingDefinition(t(settings, 'copyButton'), t(settings, 'copyDesc'), (row) => {
+        row.addToggle((toggle) => toggle.setValue(settings.showCopyButton).onChange(async (value) => {
+          settings.showCopyButton = value;
+          await this.plugin.saveSettings();
+          await this.renderPreview();
+        }));
+      }),
+      makeSettingDefinition(t(settings, 'accent'), t(settings, 'accentDesc'), (row) => {
+        row.addText((text) => text.setPlaceholder('#7c3aed').setValue(settings.customAccentColor).onChange(async (value) => {
+          const trimmed = value.trim();
+          if (trimmed !== '' && !isValidHexColor(trimmed)) return;
+          settings.customAccentColor = trimmed;
+          await this.plugin.saveSettings();
+          await this.renderPreview();
+        }));
+        row.addExtraButton((button) => button
+          .setIcon('rotate-ccw')
+          .setTooltip(t(settings, 'restore'))
+          .onClick(async () => {
+            settings.customAccentColor = '';
+            await this.plugin.saveSettings();
+            new Notice(t(settings, 'restored'));
+            this.update();
+          }));
+      }),
+      makeSettingDefinition(t(settings, 'language'), t(settings, 'languageDesc'), (row) => {
+        row.addDropdown((dropdown) => dropdown
+          .addOption('auto', t(settings, 'auto'))
+          .addOption('en', t(settings, 'english'))
+          .addOption('es', t(settings, 'spanish'))
+          .setValue(settings.language ?? 'auto')
+          .onChange(async (value) => {
+            if (!isValidUiLanguage(value)) return;
+            settings.language = value;
+            await this.plugin.saveSettings();
+            this.update();
+          }));
+      }),
+      {
+        name: t(settings, 'preview'),
+        searchable: false,
+        render: (setting) => {
+          setting.setName(t(settings, 'preview')).setHeading();
+          const container = setting.settingEl.createDiv({ cls: 'caligula-settings-preview' });
+          this.previewContainerEl = container;
+          void this.renderPreview();
+          return () => {
+            this.previewComponent?.unload();
+            this.previewComponent = null;
+            if (this.previewContainerEl === container) this.previewContainerEl = null;
+          };
+        },
+      },
+    ];
+
+  }
+
   display(): void {
     const { containerEl } = this;
     containerEl.empty();
@@ -38,7 +178,7 @@ export class CaligulaSettingTab extends PluginSettingTab {
     });
 
     const infoEl = heroEl.createDiv({ cls: 'caligula-settings-hero-info' });
-    const titleSetting = new Setting(infoEl).setName('Caligula').setHeading();
+    const titleSetting = new Setting(infoEl).setName(t(this.plugin.settings, 'settingsTitle')).setHeading();
     titleSetting.settingEl.addClass('caligula-settings-hero-title-setting');
     titleSetting.nameEl.addClass('caligula-settings-hero-title');
     infoEl.createEl('p', {
