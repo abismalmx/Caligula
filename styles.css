@@ -430,6 +430,16 @@
   letter-spacing: -0.01em;
 }
 
+.caligula-settings-hero-title-setting {
+  border: 0;
+  padding: 0;
+  margin: 0 0 0.55rem;
+}
+
+.caligula-settings-hero-title-setting .setting-item-info {
+  margin: 0;
+}
+
 .caligula-settings-hero-desc {
   margin: 0 0 1rem;
   font-size: var(--font-ui-medium);

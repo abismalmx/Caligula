@@ -65,7 +65,7 @@ export async function renderQuoteCard(options: RenderQuoteOptions): Promise<void
     setIcon(copyBtn, 'copy');
 
     let resetTimer: number | null = null;
-    copyBtn.addEventListener('click', async (event: MouseEvent) => {
+    const handleCopy = async (event: MouseEvent): Promise<void> => {
       event.preventDefault();
       event.stopPropagation();
 
@@ -86,6 +86,9 @@ export async function renderQuoteCard(options: RenderQuoteOptions): Promise<void
       } catch {
         new Notice(t(settings, 'copyFailed'));
       }
+    };
+    copyBtn.addEventListener('click', (event: MouseEvent) => {
+      void handleCopy(event);
     });
   }
 
@@ -104,7 +107,7 @@ export async function renderQuoteCard(options: RenderQuoteOptions): Promise<void
     const footerEl = cardEl.createEl('figcaption', { cls: 'caligula-quote-footer' });
 
     if (data.author) {
-      footerEl.createEl('span', {
+      footerEl.createSpan({
         cls: 'caligula-quote-author',
         text: data.source ? `— ${data.author},` : `— ${data.author}`,
       });

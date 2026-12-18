@@ -38,15 +38,14 @@ export class CaligulaSettingTab extends PluginSettingTab {
     });
 
     const infoEl = heroEl.createDiv({ cls: 'caligula-settings-hero-info' });
-    infoEl.createEl('h2', {
-      text: 'Caligula',
-      cls: 'caligula-settings-hero-title',
-    });
+    const titleSetting = new Setting(infoEl).setName('Caligula').setHeading();
+    titleSetting.settingEl.addClass('caligula-settings-hero-title-setting');
+    titleSetting.nameEl.addClass('caligula-settings-hero-title');
     infoEl.createEl('p', {
       text: t(this.plugin.settings, 'hero'),
       cls: 'caligula-settings-hero-desc',
     });
-    infoEl.createEl('span', {
+    infoEl.createSpan({
       text: t(this.plugin.settings, 'creator'),
       cls: 'caligula-settings-hero-badge',
     });
@@ -175,7 +174,9 @@ export class CaligulaSettingTab extends PluginSettingTab {
         });
       });
 
-    containerEl.createEl('h3', { text: t(this.plugin.settings, 'preview') });
+    new Setting(containerEl)
+      .setName(t(this.plugin.settings, 'preview'))
+      .setHeading();
     this.previewContainerEl = containerEl.createDiv({
       cls: 'caligula-settings-preview',
     });

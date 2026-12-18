@@ -1,8 +1,8 @@
 {
   "id": "caligula",
   "name": "Caligula",
-  "version": "1.0.1",
-  "minAppVersion": "1.5.0",
+  "version": "1.0.2",
+  "minAppVersion": "1.8.0",
   "description": "Convierte tus citas en tarjetas estéticas con estilos personalizables, metadatos y vista previa en vivo.",
   "author": "abismalmx",
   "isDesktopOnly": false

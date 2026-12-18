@@ -186,7 +186,7 @@ export class QuoteInsertModal extends Modal {
     const previewHeaderEl = contentEl.createDiv({
       cls: 'caligula-modal-preview-label',
     });
-    previewHeaderEl.createEl('span', { text: t(this.settings, 'preview') });
+    previewHeaderEl.createSpan({ text: t(this.settings, 'preview') });
 
     this.previewContainerEl = contentEl.createDiv({
       cls: 'caligula-settings-preview caligula-modal-preview',
