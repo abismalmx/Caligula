@@ -1,0 +1,25 @@
+{
+  "name": "caligula",
+  "version": "1.0.1",
+  "description": "Plugin de Obsidian para crear tarjetas de citas personalizables.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/parser.test.ts"
+  },
+  "keywords": [
+    "obsidian",
+    "plugin",
+    "quotes",
+    "aesthetic"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.24.0",
+    "obsidian": "latest",
+    "typescript": "^5.6.3"
+  }
+}

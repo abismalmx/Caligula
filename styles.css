@@ -1,0 +1,503 @@
+/* ==========================================================================
+   Caligula — Aesthetic Quote Cards for Obsidian
+   ========================================================================== */
+
+.caligula-quote {
+  --caligula-accent: var(--interactive-accent);
+  position: relative;
+  margin: 1.25rem 0;
+  padding: 1.35rem 1.5rem;
+  border-radius: 10px;
+  background-color: var(--background-secondary);
+  color: var(--text-normal);
+  transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.caligula-quote-body {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: 1.04em;
+  line-height: 1.65;
+  color: var(--text-normal);
+}
+
+.caligula-quote-body p:first-child {
+  margin-top: 0;
+}
+
+.caligula-quote-body p:last-child {
+  margin-bottom: 0;
+}
+
+.caligula-empty-state {
+  color: var(--text-muted);
+  font-style: italic;
+  opacity: 0.75;
+}
+
+/* Typography variants */
+.caligula-font-serif .caligula-quote-body {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: 0.01em;
+}
+
+.caligula-font-mono .caligula-quote-body {
+  font-family: var(--font-monospace);
+  font-size: 0.95em;
+}
+
+/* Text emphasis variants */
+.caligula-emphasis-normal .caligula-quote-body {
+  font-style: normal;
+  font-weight: 400;
+}
+
+.caligula-emphasis-italic .caligula-quote-body {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.caligula-emphasis-bold .caligula-quote-body {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.caligula-emphasis-bold-italic .caligula-quote-body {
+  font-style: italic;
+  font-weight: 700;
+}
+
+/* Footer (Author & Source) */
+.caligula-quote-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.4rem;
+  margin-top: 0.9rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--background-modifier-border);
+  font-size: 0.88em;
+  color: var(--text-muted);
+}
+
+.caligula-quote-author {
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.caligula-quote-source {
+  font-style: italic;
+  opacity: 0.85;
+}
+
+/* Decorative quotation mark */
+.caligula-has-marks::before {
+  content: "“";
+  position: absolute;
+  top: -0.15rem;
+  left: 0.85rem;
+  font-family: Georgia, serif;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--caligula-accent);
+  opacity: 0.25;
+  pointer-events: none;
+  user-select: none;
+}
+
+.caligula-has-marks {
+  padding-left: 2.35rem;
+}
+
+/* Copy Button */
+.caligula-copy-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  background-color: var(--background-primary);
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.caligula-quote:hover .caligula-copy-btn,
+.caligula-quote:focus-within .caligula-copy-btn,
+.caligula-copy-btn.is-copied {
+  opacity: 1;
+}
+
+.caligula-copy-btn:hover {
+  color: var(--text-normal);
+  border-color: var(--caligula-accent);
+}
+
+.caligula-copy-btn.is-copied {
+  color: var(--caligula-accent);
+  border-color: var(--caligula-accent);
+}
+
+@media (hover: none) {
+  .caligula-copy-btn {
+    opacity: 0.85;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Preset 1: Classic (Clásico Editorial)
+   -------------------------------------------------------------------------- */
+.caligula-preset-classic {
+  border-left: 4px solid var(--caligula-accent);
+  border-radius: 2px 10px 10px 2px;
+  background: linear-gradient(
+    135deg,
+    var(--background-secondary) 0%,
+    var(--background-primary-alt) 100%
+  );
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* --------------------------------------------------------------------------
+   Preset 2: Neon (Neón / Accent)
+   -------------------------------------------------------------------------- */
+.caligula-preset-neon {
+  border: 1px solid color-mix(in srgb, var(--caligula-accent) 55%, transparent);
+  border-radius: 12px;
+  background-color: var(--background-primary-alt);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--caligula-accent) 18%, transparent),
+    0 6px 20px -4px color-mix(in srgb, var(--caligula-accent) 28%, transparent);
+}
+
+.caligula-preset-neon.caligula-has-marks::before {
+  opacity: 0.55;
+  text-shadow: 0 0 12px color-mix(in srgb, var(--caligula-accent) 45%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   Preset 3: Paper (Papel / Notas)
+   -------------------------------------------------------------------------- */
+.caligula-preset-paper {
+  border: 1px solid var(--background-modifier-border);
+  border-top: 3px solid var(--caligula-accent);
+  border-radius: 8px;
+  background-color: var(--background-primary);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.caligula-preset-paper .caligula-quote-footer {
+  border-top-style: dashed;
+}
+
+/* --------------------------------------------------------------------------
+   Preset 4: Minimal (Minimal Card)
+   -------------------------------------------------------------------------- */
+.caligula-preset-minimal {
+  padding: 1.15rem 1.35rem;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--background-secondary-alt, var(--background-secondary));
+}
+
+.caligula-preset-minimal.caligula-has-marks {
+  padding-left: 2.25rem;
+}
+
+.caligula-preset-minimal .caligula-quote-footer {
+  border-top: none;
+  padding-top: 0.25rem;
+  margin-top: 0.65rem;
+}
+
+/* --------------------------------------------------------------------------
+   Preset 5: Magazine (Revista / Pull Quote)
+   -------------------------------------------------------------------------- */
+.caligula-preset-magazine {
+  padding: 1.5rem 1.25rem;
+  border-top: 2px solid var(--caligula-accent);
+  border-bottom: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+  background: transparent;
+  text-align: center;
+}
+
+.caligula-preset-magazine.caligula-has-marks {
+  padding-left: 1.25rem;
+}
+
+.caligula-preset-magazine.caligula-has-marks::before {
+  position: static;
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 2.6rem;
+  opacity: 0.4;
+}
+
+.caligula-preset-magazine .caligula-quote-body {
+  font-size: 1.14em;
+  line-height: 1.7;
+}
+
+.caligula-preset-magazine .caligula-quote-footer {
+  justify-content: center;
+  border-top: none;
+  padding-top: 0.35rem;
+}
+
+/* --------------------------------------------------------------------------
+   Preset 6: Parchment (Pergamino / Filosófico)
+   -------------------------------------------------------------------------- */
+.caligula-preset-parchment {
+  padding: 1.5rem 1.75rem;
+  border: 1px solid color-mix(in srgb, var(--caligula-accent) 32%, var(--background-modifier-border));
+  border-radius: 4px;
+  background:
+    linear-gradient(to right, var(--caligula-accent) 2px, transparent 2px) 0 0 / 14px 14px no-repeat,
+    linear-gradient(to bottom, var(--caligula-accent) 2px, transparent 2px) 0 0 / 14px 14px no-repeat,
+    linear-gradient(to left, var(--caligula-accent) 2px, transparent 2px) 100% 100% / 14px 14px no-repeat,
+    linear-gradient(to top, var(--caligula-accent) 2px, transparent 2px) 100% 100% / 14px 14px no-repeat,
+    color-mix(in srgb, #d4a359 7%, var(--background-primary));
+}
+
+.caligula-preset-parchment.caligula-has-marks {
+  padding-left: 2.5rem;
+}
+
+.caligula-preset-parchment .caligula-quote-body {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.caligula-preset-parchment .caligula-quote-footer {
+  border-top-color: color-mix(in srgb, var(--caligula-accent) 22%, var(--background-modifier-border));
+}
+
+/* --------------------------------------------------------------------------
+   Preset 7: Glass (Cristal / Glassmorphism)
+   -------------------------------------------------------------------------- */
+.caligula-preset-glass {
+  border: 1px solid color-mix(in srgb, var(--text-normal) 14%, transparent);
+  border-radius: 14px;
+  background-color: color-mix(in srgb, var(--background-secondary) 62%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 14%, transparent),
+    0 8px 24px -8px rgba(0, 0, 0, 0.22);
+}
+
+/* --------------------------------------------------------------------------
+   Preset 8: Typewriter (Archivo / Máquina de escribir)
+   -------------------------------------------------------------------------- */
+.caligula-preset-typewriter {
+  border-left: 4px double var(--caligula-accent);
+  border-radius: 3px;
+  background-color: var(--background-primary-alt);
+}
+
+.caligula-preset-typewriter .caligula-quote-body {
+  font-family: var(--font-monospace);
+  font-size: 0.94em;
+  line-height: 1.65;
+}
+
+.caligula-preset-typewriter .caligula-quote-footer {
+  border-top-style: dotted;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.76em;
+}
+
+/* --------------------------------------------------------------------------
+   Preset 9: Terminal (Terminal / Dev)
+   -------------------------------------------------------------------------- */
+.caligula-preset-terminal {
+  padding-top: 2.1rem;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  background-color: var(--code-background, var(--background-primary-alt));
+}
+
+.caligula-preset-terminal::after {
+  content: "● ● ●";
+  position: absolute;
+  top: 0.55rem;
+  left: 0.95rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--caligula-accent);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.caligula-preset-terminal.caligula-has-marks {
+  padding-left: 1.5rem;
+}
+
+.caligula-preset-terminal.caligula-has-marks::before {
+  display: none;
+}
+
+.caligula-preset-terminal .caligula-quote-body {
+  font-family: var(--font-monospace);
+  font-size: 0.94em;
+}
+
+.caligula-preset-terminal .caligula-quote-body::before {
+  content: "> ";
+  color: var(--caligula-accent);
+  font-weight: 700;
+  float: left;
+  margin-right: 0.45rem;
+}
+
+/* --------------------------------------------------------------------------
+   Modal & Settings Preview
+   -------------------------------------------------------------------------- */
+.caligula-modal-textarea {
+  width: 100%;
+  min-width: 260px;
+  min-height: 112px;
+  resize: vertical;
+}
+
+.caligula-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.caligula-settings-preview {
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: 10px;
+  background-color: var(--background-primary);
+}
+
+.caligula-settings-hero {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding: 1.75rem 2rem;
+  margin-bottom: 1.75rem;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 14px;
+  background: transparent;
+}
+
+.caligula-settings-hero-logo {
+  flex: 0 0 auto;
+  width: 156px;
+  height: 156px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.caligula-settings-hero-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+}
+
+.caligula-settings-hero-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.caligula-settings-hero-title {
+  margin: 0 0 0.55rem;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #e2bd6b;
+  letter-spacing: -0.01em;
+}
+
+.caligula-settings-hero-desc {
+  margin: 0 0 1rem;
+  font-size: var(--font-ui-medium);
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.caligula-settings-hero-badge {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  font-size: var(--font-ui-small);
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-primary);
+  color: var(--interactive-accent);
+}
+
+@media (max-width: 600px) {
+  .caligula-settings-hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.25rem;
+  }
+}
+
+.caligula-settings-preview .caligula-quote {
+  margin: 0.25rem 0;
+}
+
+.caligula-modal-preview-label {
+  margin: 0.9rem 0 0.4rem;
+  font-size: var(--font-ui-small);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.caligula-modal-preview {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.caligula-preset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.caligula-preset-chip {
+  padding: 0.3rem 0.65rem;
+  font-size: var(--font-ui-smaller);
+  border-radius: 999px;
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-secondary);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.caligula-preset-chip:hover {
+  color: var(--text-normal);
+  border-color: var(--interactive-accent);
+}
+
+.caligula-preset-chip.is-active {
+  background-color: var(--interactive-accent);
+  border-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+  font-weight: 600;
+}
