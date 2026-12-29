@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "dependencyDashboard": true,
+  "timezone": "America/Mexico_City",
+  "schedule": ["before 7am on monday"],
+  "minimumReleaseAge": "3 days",
+  "labels": ["dependencies"],
+  "prConcurrentLimit": 5,
+  "semanticCommits": "enabled",
+  "vulnerabilityAlerts": {
+    "labels": ["security"]
+  }
+}
